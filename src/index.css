@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ADC6FF;
+  --color-on-primary: #002E6A;
+  --color-primary-container: #3B82F6;
+  --color-on-primary-container: #1E1E1E;
+  --color-secondary: #D0BCFF;
+  --color-on-secondary: #3C0091;
+  --color-secondary-container: #571BC1;
+  --color-on-secondary-container: #E9DDFF;
+  --color-tertiary: #4CD7F6;
+  --color-on-tertiary: #003640;
+  --color-tertiary-container: #008399;
+  --color-on-tertiary-container: #070708;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-success: #34D399;
+  --color-on-success: #003824;
+  --color-warning: #FBBF24;
+  --color-on-warning: #3F2A00;
+  --color-background: #0A0E19;
+  --color-on-background: #DFE2F2;
+  --color-surface: #0F131E;
+  --color-surface-dim: #0A0E19;
+  --color-surface-bright: #353945;
+  --color-surface-container-lowest: #0A0E19;
+  --color-surface-container-low: #171B27;
+  --color-surface-container: #1B1F2B;
+  --color-surface-container-high: #262A36;
+  --color-surface-container-highest: #313441;
+  --color-on-surface: #DFE2F2;
+  --color-on-surface-variant: #C2C6D6;
+  --color-outline: #8C909F;
+  --color-outline-variant: #424754;
+  --color-inverse-surface: #DFE2F2;
+  --color-inverse-on-surface: #2C303C;
+
+  --font-display: "Mona Sans", sans-serif;
+  --font-headline: "Mona Sans", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Fragment Mono", monospace;
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 4rem;
+  --text-display-lg--letter-spacing: -1.2px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-display-md: 2.75rem;
+  --text-display-md--line-height: 3.25rem;
+  --text-display-md--letter-spacing: -0.8px;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 1.75rem;
+  --text-display-md-mobile--line-height: 2.125rem;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.5px;
+  --text-label-sm--font-weight: 400;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(173, 198, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(173, 198, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}

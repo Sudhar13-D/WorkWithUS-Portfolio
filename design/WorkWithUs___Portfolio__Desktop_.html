@@ -1,0 +1,1168 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkWithUs — Engineering Solutions to Real-World Problems</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3040fbbed1cebca2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#3B82F6',
+        'on-primary-container': '#1E1E1E',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#4CD7F6',
+        'on-tertiary': '#003640',
+        'tertiary-container': '#008399',
+        'on-tertiary-container': '#070708',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#34D399',
+        'on-success': '#003824',
+        'warning': '#FBBF24',
+        'on-warning': '#3F2A00',
+        'background': '#0A0E19',
+        'on-background': '#DFE2F2',
+        'surface': '#0F131E',
+        'surface-dim': '#0A0E19',
+        'surface-bright': '#353945',
+        'surface-container-lowest': '#0A0E19',
+        'surface-container-low': '#171B27',
+        'surface-container': '#1B1F2B',
+        'surface-container-high': '#262A36',
+        'surface-container-highest': '#313441',
+        'on-surface': '#DFE2F2',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DFE2F2',
+        'inverse-on-surface': '#2C303C',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Fragment Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Fragment+Mono:wght@400;500&amp;family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-tech-grid {
+      background-image: linear-gradient(to right, rgba(173, 198, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(173, 198, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float { animation: subtleFloat 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Custom Engineering Boot Loader (auto-dismisses cleanly) -->
+  <div id="boot-loader" aria-hidden="true" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background transition-opacity duration-surface-enter ease-surface-enter pointer-events-none opacity-0">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+      <span class="font-label text-label-md text-on-surface tracking-wider">WORKWITHUS // INITIALIZING</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-8 h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Placeholder -->
+      <a href="#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+        <div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7L10 17L14 10L20 17" stroke="#ADC6FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="20" cy="7" r="2" fill="#4CD7F6"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">WorkWithUs</span>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-6">
+        <a href="#home" class="nav-link font-body text-label-lg text-primary transition-colors duration-state-change" data-section="home">Home</a>
+        <a href="#about" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="about">About</a>
+        <a href="#domains" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="domains">Domains</a>
+        <a href="#work" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="work">Our Work</a>
+        <a href="#innovation" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="innovation">Innovation</a>
+        <a href="#team" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="team">Team</a>
+        <a href="#contact" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <a href="#contact" data-component-id="button-nav" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-primary-container text-on-primary-container font-body text-label-lg font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+        <span class="text-label-lg font-medium" data-design-text-token="label-lg">Start a Project</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="min-h-screen w-full overflow-x-hidden">
+
+    <!-- SECTION 1: HERO SECTION -->
+    <section id="home" class="relative pt-20 pb-24 border-b border-outline-variant bg-tech-grid">
+      <!-- Subtle Ambient Radial Glow -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-secondary-container/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-8 grid grid-cols-12 gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">
+              Technology Engineering &amp; Product Development Studio
+            </span>
+          </div>
+
+          <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            We Don&#39;t Just Build Projects. We Engineer Solutions.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            We are a team of three technology enthusiasts building intelligent software, AI-powered solutions, automation systems, and hardware products to solve real-world problems.
+          </p>
+
+          <!-- Animated Expertise Rotator -->
+          <div class="flex items-center gap-gutter-sm py-2">
+            <span class="font-label text-label-md text-outline">ACTIVE FOCUS //</span>
+            <span id="hero-expertise-rotator" class="font-label text-label-md text-tertiary transition-opacity duration-state-change">
+              Full-Stack Software Systems
+            </span>
+          </div>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+            <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="magnetic-btn inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-primary-container text-on-primary-container font-body text-label-lg font-medium hover:bg-primary hover:text-on-primary transition-transform transition-colors duration-state-change">
+              <span class="text-label-lg font-medium" data-design-text-token="label-lg">Explore Our Work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="magnetic-btn inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-body text-label-lg font-medium hover:bg-surface-bright hover:border-primary transition-transform transition-colors duration-state-change">
+              <span class="text-label-lg font-medium" data-design-text-token="label-lg">Let&#39;s Build Something</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+
+          <!-- Capability Indicators -->
+          <div class="grid grid-cols-4 gap-gutter-md pt-6 border-t border-outline-variant">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">code</span>
+              <span class="font-label text-label-md text-on-surface-variant">Software</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-tertiary text-title-md" aria-hidden="true">account_tree</span>
+              <span class="font-label text-label-md text-on-surface-variant">Automation</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">neurology</span>
+              <span class="font-label text-label-md text-on-surface-variant">AI &amp; ML</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-tertiary text-title-md" aria-hidden="true">memory</span>
+              <span class="font-label text-label-md text-on-surface-variant">Hardware</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D-Inspired Tech Graphic -->
+        <div class="col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full rounded-xl bg-surface-container-low border border-outline-variant p-3 animate-float">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiISypefDNOE0UoM2F3DawschdzJpfVCF3-Vkt8WfWSdYLiiP95fixH53BsO6_7dJ1slqNf_U-XcodrjgPcWsFyk9IX9fy1qU1i4wU7YnYLm8GeSUSB59Q7F2DQ49I7lxVGEC119eylsTW0HOZeTFRIxwPUyVkSRbFPjpZS4Q-jpLHZ9Y6Llion-AoRlXGSQwo8rgZ5DdJrQzz9QtrbomiaUwNLJGWK9ldikfNC3JkXxkRrc4I" alt="3D geometric neural architecture sculpture representing software, AI, and hardware engineering" class="w-full aspect-square object-cover rounded-lg" data-stitch-original-src="fb8846e58f39edab===../../images/hero_3d_core.jpg">
+            <div class="mt-3 px-3 py-2 rounded bg-surface-container flex items-center justify-between border border-outline-variant">
+              <span class="font-label text-label-md text-on-surface-variant">SYSTEM ARCHITECTURE // MULTI-DOMAIN</span>
+              <span class="font-label text-label-md text-success">ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT OUR TEAM -->
+    <section id="about" class="py-24 border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-16">
+        <div class="grid grid-cols-12 gap-12 items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-primary">ABOUT OUR TEAM</span>
+            <h2 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              Three Minds. One Mission. Building Technology That Solves Real Problems.
+            </h2>
+          </div>
+
+          <div class="col-span-7 grid grid-cols-2 gap-6">
+            <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">visibility</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Our Vision</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Bridge the gap between ambitious technical ideas and dependable, real-world systems people can actually use every day.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">engineering</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Problem-First Approach</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                We dissect root constraints—whether in a business workflow, an ML pipeline, or an embedded circuit—before writing a single line of code.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-tertiary text-title-lg" aria-hidden="true">layers</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Full-Spectrum Capability</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Three complementary engineers spanning full-stack software, workflow automation, AI agents, machine learning, and physical hardware.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">build_circle</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Practical Execution</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                No inflated promises. Every system we ship is built for maintainability, measurable utility, and clean handoff.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member Profile Cards -->
+        <div id="team" class="flex flex-col gap-gutter-lg pt-8 border-t border-outline-variant">
+          <div class="flex items-end justify-between">
+            <div>
+              <span class="font-label text-label-md text-outline">CORE ENGINEERING UNIT</span>
+              <h3 class="font-headline text-headline-lg text-on-surface mt-1">Meet the Three Builders</h3>
+            </div>
+            <span class="font-label text-label-md text-on-surface-variant">AI, Hardware &amp; Full-Stack</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 items-stretch">
+            <!-- Member 01: Sudharsan D -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-6 rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="relative w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant overflow-hidden shrink-0 flex items-center justify-center">
+                    <span class="font-headline text-title-lg text-primary" aria-hidden="true">SD</span>
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfgyv26P_rAJub5sGPp8IwDklBiWAP7bpJ8IR5BcfjKypojYoauXwC7hXtQJPNAqrI2dD_ENARe7f70rGTDdJvrUJf25wYyF5d2nNnQXydZ3pk-UKbmRpRfyI3pesfC4iuLR9_BQvzLa3HomVq2bnvlapjC3sKzH2dobdVPDzTObAV07ohjtFm6mA8A24EgEzYwGuHCUo7UY93Fxh-i0Crd29jawWsgNOT6o3ZaIsWhRumiP_y2z7CBic" alt="Sudharsan D" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.classList.add(&#39;hidden&#39;)" data-stitch-original-src="0dc6b08181f9337b===../../uploads/image-fd21d1.png">
+                  </div>
+                  <div>
+                    <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sudharsan D</h4>
+                    <p class="font-label text-label-md text-primary">AI &amp; Automation Engineer</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Artificial Intelligence</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Machine Learning</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Automation</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">IT Solutions</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-4 pt-4 border-t border-outline-variant">
+                <a href="https://github.com/Sudhar13-D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/sudharsan-d-30bb79364/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                  <span>LinkedIn</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Member 02: Chandru P -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-6 rounded-lg bg-surface-container-low border border-outline-variant hover:border-tertiary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="relative w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant overflow-hidden shrink-0 flex items-center justify-center">
+                    <span class="font-headline text-title-lg text-tertiary" aria-hidden="true">CP</span>
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC14Mi9o805ccoCfZ_69CoSlorLFCPyrp-gr0JxLjNBz9ucmEjAq-wCnjquYW3C-MKnjkWYHxbELXA55lO0eK3MA338GMHDg7nDyQjep2xAffvrTspN4fnBStkyYbdj7s34Urqo-AqUoVyFOPbEfNtNz7m0IOtWd4Yy-GaSWUnwZCA41aRddvvDFlDFiqSR_JTS_J6n9bzvw5MGBOJj7j0g0ZBoeyUJ0xhIwy5Z8aC3tHOK8ECJs3dEQVE" alt="Chandru P" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.classList.add(&#39;hidden&#39;)" data-stitch-original-src="b2f70607312f8fe6===../../uploads/image-6ebd56.png">
+                  </div>
+                  <div>
+                    <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Chandru P</h4>
+                    <p class="font-label text-label-md text-tertiary">Hardware &amp; IoT Engineer</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Internet of Things (IoT)</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Electronics</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Hardware Development</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Hardware Prototyping</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-4 pt-4 border-t border-outline-variant">
+                <a href="https://github.com/chandru0708/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-tertiary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/chandru-p-13bb99333/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-tertiary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                  <span>LinkedIn</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Member 03: Prabu Kumar S P -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-md p-6 rounded-lg bg-surface-container-low border border-outline-variant hover:border-secondary transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="relative w-16 h-16 rounded-lg bg-surface-container-high border border-outline-variant overflow-hidden shrink-0 flex items-center justify-center">
+                    <span class="font-headline text-title-lg text-secondary" aria-hidden="true">PK</span>
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU5Box0AT6Yo6wS6aq6fQZUIYGl-U5O3rjw1xhkZsafzF22Edo35qMlmzgWX-1IKHhOYdheUabcJsh0SnBKTnPFNMwcbLkJF8TB5eGyTmAQZXF91qSXD4li4y9bX0clUEx7Y5Qtf7jUvVzPt4omIG_S0WYPXRvKQhW-uKmU1FoWKNwm84i_V6YDzxebvusl9x7Bzs3ptRZ378itIcuPEV9UhWOr1verC_l7q-u4qwZFJbfuqWAt_hjAg" alt="Prabu Kumar S P" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.classList.add(&#39;hidden&#39;)" data-stitch-original-src="06b634b575ac6056===../../uploads/image-0f0dca.png">
+                  </div>
+                  <div>
+                    <h4 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Prabu Kumar S P</h4>
+                    <p class="font-label text-label-md text-secondary">Full-Stack Software Developer</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Software Development</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Full-Stack Development</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label text-label-md border border-outline-variant">Web Applications</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-4 pt-4 border-t border-outline-variant">
+                <a href="https://github.com/Prabu-Kumar00/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/prabu-kumar-s-p-79998326a/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                  <span>LinkedIn</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHAT WE BUILD (OUR DOMAINS) -->
+    <section id="domains" class="py-24 border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-md text-tertiary">WHAT WE BUILD</span>
+          <h2 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+            Five Engineering Domains. One Unified Architecture.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Select a domain to inspect our capabilities across software, automation, intelligent agents, machine learning, and physical hardware.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 items-start">
+          <!-- Interactive Domain Selector -->
+          <div class="col-span-5 flex flex-col gap-3" role="tablist" aria-label="Engineering Domains">
+            <button type="button" role="tab" aria-selected="true" data-domain="software" class="domain-tab text-left p-5 rounded-lg bg-surface-container border border-primary flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">terminal</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Software Development</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Web apps, backends &amp; custom business software</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-domain="automation" class="domain-tab text-left p-5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">precision_manufacturing</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Automation</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Process, workflow &amp; data integration pipelines</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-outline" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-domain="ai-agents" class="domain-tab text-left p-5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">smart_toy</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">AI Agents</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">LLM applications, assistants &amp; agentic workflows</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-outline" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-domain="ml" class="domain-tab text-left p-5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">insights</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Machine Learning</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Predictive models, analytics &amp; classification</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-outline" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-domain="hardware" class="domain-tab text-left p-5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-outline flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">developer_board</span>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Hardware &amp; Product Development</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Embedded systems, IoT &amp; functional prototypes</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-outline" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <!-- Active Domain Detail Panel -->
+          <div id="domain-detail-panel" class="col-span-7 p-8 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-lg min-h-96 justify-between">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span id="domain-badge" class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-md border border-outline-variant">DOMAIN // SOFTWARE DEVELOPMENT</span>
+                <span id="domain-icon" class="material-symbols-outlined text-primary text-display-md" aria-hidden="true">terminal</span>
+              </div>
+              <h3 id="domain-title" class="font-headline text-headline-lg text-on-surface">Software Development</h3>
+              <p id="domain-desc" class="font-body text-body-lg text-on-surface-variant">
+                We architect and build resilient web platforms, internal business tools, and scalable backend services tailored to operational requirements.
+              </p>
+              <div class="pt-4 border-t border-outline-variant">
+                <span class="font-label text-label-md text-outline">CORE CAPABILITIES</span>
+                <ul id="domain-bullets" class="mt-4 grid grid-cols-2 gap-3">
+                  <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Web application development
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Full-stack development
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Backend systems
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Business applications
+                  </li>
+                  <li class="flex items-center gap-2 font-body text-body-md text-on-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Custom software solutions
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Custom Inline SVG Schematic Illustration -->
+            <div class="p-4 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+              <svg width="220" height="44" viewBox="0 0 220 44" fill="none" aria-hidden="true">
+                <rect x="2" y="8" width="48" height="28" rx="4" stroke="#ADC6FF" stroke-width="1.5"></rect>
+                <path d="M50 22H86" stroke="#424754" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                <rect x="86" y="8" width="48" height="28" rx="4" stroke="#4CD7F6" stroke-width="1.5"></rect>
+                <path d="M134 22H170" stroke="#424754" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                <rect x="170" y="8" width="48" height="28" rx="4" stroke="#D0BCFF" stroke-width="1.5"></rect>
+              </svg>
+              <a href="#work" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">
+                <span>See related builds</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OUR WORK (TWO DISTINCT DIVISIONS + DOMAIN FILTERS) -->
+    <section id="work" class="py-24 border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-md text-primary">OUR WORK</span>
+            <h2 class="font-headline text-display-md text-on-surface" data-design-text-token="display-md">
+              Engineered Systems &amp; Applied Research
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Separated into client-ready professional deployments and college AI engineering builds.
+            </p>
+          </div>
+
+          <!-- Division Switcher Tabs -->
+          <div role="tablist" aria-label="Project Divisions" class="inline-flex items-center gap-1 p-1 rounded-md bg-surface-container-low border border-outline-variant">
+            <button type="button" role="tab" id="div-tab-all" aria-selected="true" class="division-tab px-4 py-2 rounded bg-primary text-on-primary font-body text-label-lg font-medium transition-colors duration-state-change">
+              All Projects
+            </button>
+            <button type="button" role="tab" id="div-tab-pro" aria-selected="false" class="division-tab px-4 py-2 rounded text-on-surface-variant hover:text-on-surface font-body text-label-lg font-medium transition-colors duration-state-change">
+              Division B: Professional
+            </button>
+            <button type="button" role="tab" id="div-tab-college" aria-selected="false" class="division-tab px-4 py-2 rounded text-on-surface-variant hover:text-on-surface font-body text-label-lg font-medium transition-colors duration-state-change">
+              Division A: College
+            </button>
+          </div>
+        </div>
+
+        <!-- Domain Filter Chips -->
+        <div class="flex flex-wrap items-center gap-3" role="group" aria-label="Filter projects by domain">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All Domains</button>
+          <button type="button" data-filter="software" aria-pressed="false" class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change">Software Development</button>
+          <button type="button" data-filter="automation" aria-pressed="false" class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change">Automation</button>
+          <button type="button" data-filter="ai-agents" aria-pressed="false" class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change">AI &amp; AI Agents</button>
+          <button type="button" data-filter="ml" aria-pressed="false" class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change">Machine Learning</button>
+          <button type="button" data-filter="hardware" aria-pressed="false" class="filter-chip px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change">Hardware</button>
+        </div>
+
+        <!-- DIVISION B: PROFESSIONAL PROJECTS -->
+        <div id="division-professional" class="flex flex-col gap-6">
+          <div class="flex items-center justify-between px-5 py-3 rounded-lg bg-surface-container-low border border-outline-variant">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+              <span class="font-headline text-title-md text-on-surface">Division B — Professional Projects</span>
+            </div>
+            <span class="font-label text-label-md text-primary">PRODUCTION &amp; AUTOMATION</span>
+          </div>
+
+          <!-- TELEAGENT -->
+          <article class="project-card grid grid-cols-12 gap-8 p-6 rounded-xl bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change" data-domain="automation">
+            <div class="col-span-6 self-center relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBp-ejb-64kYeMYToZnKdti0kU_Rr3ZIQiWJimF1sLRSTNLQQ7BS59AGZptDM_bnSt9KRQF0W1ZwDjk2uXvbTR6_vg7R7cFBuXMLfUH6XRJF-PUFzkcU6lYShvSnB2B1xO0sTLgB7UeWuOZXUNOEp4_T9yaEu87-uZ37EHMKep_KyXRRTedXzNoijZi6htSFQTQkC2fQr3RS6QgaW_KHc2tvd16HZqL_yvhhnuZ9P0n9UJCmKkGlBOCFPPZV85g2g" alt="TeleAgent AI &amp; Automation Pipeline Showcase" class="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter" data-stitch-original-src="706970d2fdf7c371===../../images/project_pro_automation.jpg">
+              <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded bg-surface-container-lowest/90 border border-outline-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">play_circle</span>
+                <span class="font-label text-label-md text-on-surface">Video Demonstration Available</span>
+              </div>
+            </div>
+            <div class="col-span-6 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-tertiary">AI &amp; AUTOMATION // PROFESSIONAL PROJECT</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary font-label text-label-md border border-outline-variant">Video Demo</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">TeleAgent</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  TeleAgent is a professional project focused on AI-powered communication and automation, combining local PaddleOCR, a custom PyTorch Transformer QA model, and multi-tab Playwright orchestration.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                  <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                    <span class="font-label text-label-sm text-outline block">PROBLEM</span>
+                    <span class="font-body text-body-sm text-on-surface">High-volume CMS-1500 form entry with noisy OCR scans and multi-session limits.</span>
+                  </div>
+                  <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                    <span class="font-label text-label-sm text-outline block">OUR SOLUTION</span>
+                    <span class="font-body text-body-sm text-on-surface">Hybrid Transformer QA + Playwright CDP automation with Tkinter launcher.</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">Python</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">PyTorch QA</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">PaddleOCR</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">Playwright</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+                <a href="../project-case-study/ProjectCaseStudy.html?project=teleagent#media-showcase" class="inline-flex items-center gap-1.5 font-label text-label-md text-secondary hover:underline">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+                  <span>Watch Video Demo</span>
+                </a>
+                <a href="../project-case-study/ProjectCaseStudy.html?project=teleagent" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-body text-label-lg font-medium hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                  <span class="text-label-lg font-medium" data-design-text-token="label-lg">View Case Study</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- DIVISION A: COLLEGE PROJECTS -->
+        <div id="division-college" class="flex flex-col gap-6 pt-4">
+          <div class="flex items-center justify-between px-5 py-3 rounded-lg bg-surface-container-low border border-outline-variant">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span class="font-headline text-title-md text-on-surface">Division A — College Projects</span>
+            </div>
+            <span class="font-label text-label-md text-secondary">ACADEMIC INNOVATION</span>
+          </div>
+
+          <!-- GREVIANCE AI -->
+          <article class="project-card grid grid-cols-12 gap-8 p-6 rounded-xl bg-surface-container-low border border-outline-variant hover:border-secondary transition-colors duration-state-change" data-domain="ai-agents">
+            <div class="col-span-6 self-center relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuKtY5R9-S92_MStBEpeykjTWrvMiEFNZbmuWRgxxry5ASEX6USdU_1zBo9zTrmAwPyVglmmcvQ0P_fdGrJkIfOQbXo-pCwXu9nGAdzX7PZYO-IMBvLrgLjufoXoz7A88I8b-pSUGuLtwKHetP_35ll12obRSP8j5i09EfTMiIWTElS01NrwgROfxrd02QqilUR0m_wPiX8iAxyHA-ETlP7UVFVjP3d3WPEgUAV2LOxUPHBEOzxu7RhwZ7QGli" alt="Greviance AI Application Preview" class="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform duration-surface-enter" data-stitch-original-src="35c2b09c2b5c8425===../../images/project_pro_ai_agent.jpg">
+              <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded bg-surface-container-lowest/90 border border-outline-variant flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span class="font-label text-label-md text-on-surface">Live Browser Application</span>
+              </div>
+            </div>
+            <div class="col-span-6 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-secondary">AI-POWERED APPLICATION // COLLEGE PROJECT</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-success font-label text-label-md border border-outline-variant">Live Demo</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-on-surface">Greviance AI</h3>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Greviance AI is an AI-powered grievance management project designed to simplify grievance submission, categorization, and management through intelligent technology.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                  <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                    <span class="font-label text-label-sm text-outline block">PROBLEM</span>
+                    <span class="font-body text-body-sm text-on-surface">Manual campus complaint triage, misrouting, and zero status visibility.</span>
+                  </div>
+                  <div class="p-3 rounded bg-surface-container border border-outline-variant">
+                    <span class="font-label text-label-sm text-outline block">OUR SOLUTION</span>
+                    <span class="font-body text-body-sm text-on-surface">Gemini 2.5 Flash multimodal routing, 16-rule staff matcher &amp; role dashboards.</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">Python &amp; Flask</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">Gemini 2.5 Flash</span>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high font-label text-label-md text-on-surface-variant">Neon PostgreSQL</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+                <a href="../project-case-study/ProjectCaseStudy.html?project=greviance-ai" class="inline-flex items-center gap-1.5 font-label text-label-md text-success hover:underline">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                  <span>Live Demo URL (Editable)</span>
+                </a>
+                <a href="../project-case-study/ProjectCaseStudy.html?project=greviance-ai" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-body text-label-lg font-medium hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                  <span class="text-label-lg font-medium" data-design-text-token="label-lg">View Case Study</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REAL-WORLD PROBLEM SOLVING (FEATURED ONGOING INITIATIVE: TALLY ON MOBILE) -->
+    <section id="innovation" class="py-24 border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+        <div class="flex flex-col gap-gutter-sm max-w-3xl">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-warning"></span>
+            <span class="font-label text-label-md text-warning">REAL-WORLD PROBLEM SOLVING // ONGOING R&amp;D</span>
+          </div>
+          <h2 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+            Bringing Business Accounting Closer to Your Pocket.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            We identified an accessibility challenge in traditional desktop-oriented accounting workflows. Our ongoing initiative explores practical approaches to make Tally accessible and usable through mobile devices.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 p-8 rounded-xl bg-surface-container-low border border-outline-variant">
+          <!-- Left: Problem, Approach, Architecture & Progress Timeline -->
+          <div class="col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-tertiary">FEATURED INITIATIVE // NOT AN OFFICIAL TALLY INTEGRATION</span>
+              <h3 class="font-headline text-headline-lg text-on-surface">Making Tally Run on Mobile Phones</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+              <div class="p-5 rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-2">
+                <h4 class="font-headline text-title-md text-on-surface">Problem Identification</h4>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Desktop accounting software runs locally on an office PC, preventing owners away from their desk from raising GST bills or checking ledgers securely from a smartphone.
+                </p>
+              </div>
+              <div class="p-5 rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-2">
+                <h4 class="font-headline text-title-md text-on-surface">Research &amp; Exploration</h4>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Exploring a PIN-protected Python/FastAPI bridge over a private WireGuard VPN tunnel that communicates locally with XML/HTTP accounting endpoints without public internet exposure.
+                </p>
+              </div>
+            </div>
+
+            <!-- Architecture Workflow Diagram -->
+            <div class="p-5 rounded-lg bg-surface-container-lowest border border-outline-variant flex flex-col gap-3">
+              <span class="font-label text-label-md text-outline">PROPOSED TECHNICAL ARCHITECTURE</span>
+              <div class="flex items-center justify-between gap-4 py-2">
+                <div class="flex-1 p-3 rounded bg-surface-container border border-outline-variant text-center">
+                  <span class="font-label text-label-md text-primary block">Mobile Web PWA</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">PIN Auth &amp; GST Billing</span>
+                </div>
+                <span class="material-symbols-outlined text-outline" aria-hidden="true">sync_alt</span>
+                <div class="flex-1 p-3 rounded bg-surface-container border border-outline-variant text-center">
+                  <span class="font-label text-label-md text-secondary block">Private VPN Tunnel</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Tailscale WireGuard IP</span>
+                </div>
+                <span class="material-symbols-outlined text-outline" aria-hidden="true">sync_alt</span>
+                <div class="flex-1 p-3 rounded bg-surface-container border border-outline-variant text-center">
+                  <span class="font-label text-label-md text-tertiary block">Local FastAPI Bridge</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">XML Sync &amp; A4 PDF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Development Progress Timeline -->
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-md text-outline">DEVELOPMENT TIMELINE &amp; CURRENT PROGRESS</span>
+              <div class="grid grid-cols-4 gap-3">
+                <div class="p-3 rounded-lg bg-surface-container border border-success/40">
+                  <span class="font-label text-label-sm text-success">STAGE 1 // EXPLORED</span>
+                  <p class="font-body text-body-sm text-on-surface mt-1 font-medium">XML Core &amp; Ledger Sync</p>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container border border-primary/50">
+                  <span class="font-label text-label-sm text-primary">STAGE 2 // IN PROGRESS</span>
+                  <p class="font-body text-body-sm text-on-surface mt-1 font-medium">FastAPI &amp; PIN Auth UI</p>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container border border-warning/50">
+                  <span class="font-label text-label-sm text-warning">STAGE 3 // ONGOING R&amp;D</span>
+                  <p class="font-body text-body-sm text-on-surface mt-1 font-medium">A4 Tax Invoice &amp; Print</p>
+                </div>
+                <div class="p-3 rounded-lg bg-surface-container border border-outline-variant">
+                  <span class="font-label text-label-sm text-outline">FUTURE ROADMAP</span>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Broader Field Validation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Mobile Prototype Visual + Future Slot -->
+          <div class="col-span-4 flex flex-col gap-6">
+            <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4Koe1hm5UsU7VIM9M8TDDVEtnBicdM6g4lV6PBbnLGre4IHhw6ca9VUxD_GPUnRqvuQejBAqomUHc2YT90M9nWCq6a2hk9ZMRPW2SV5tdvnw5QShKGi31Sg8QXFcIXrAGevquCDfLd535WO0WeFIT6_JF8Pltpjooi8Xg7GP8avJJjHr4Gi8nr30zIOPrxu7LWBX4cEhyVadvtY-pNOAw1v1ihIU095CDT3LrjzccG6zolwNH6lCkB5s90NIKC7Q" alt="Early mobile accounting UI concept for Tally on Mobile Phones" class="w-full aspect-[3/4] object-cover rounded-lg" data-stitch-original-src="e5d54c23266110bb===../../images/tally_mobile_prototype.jpg">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">PROTOTYPE PLACEHOLDER</span>
+                <span class="font-label text-label-md text-warning">ONGOING R&amp;D</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-lg bg-surface-container border border-dashed border-outline-variant flex flex-col gap-2">
+              <span class="font-label text-label-md text-outline">NEXT INITIATIVE SLOT</span>
+              <h4 class="font-headline text-title-md text-on-surface">[Future Real-World Problem]</h4>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Dedicated space for upcoming self-initiated engineering experiments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: OUR DEVELOPMENT PROCESS -->
+    <section class="py-24 border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-md text-primary">DEVELOPMENT PROCESS</span>
+          <h2 class="font-headline text-display-md text-on-surface" data-design-text-token="display-md">
+            From Raw Problem to Working Product
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 items-stretch">
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">troubleshoot</span>
+            <h3 class="font-headline text-title-md text-on-surface">Identify the Problem</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Isolate the core bottleneck and real user constraints.</p>
+          </div>
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">biotech</span>
+            <h3 class="font-headline text-title-md text-on-surface">Research &amp; Understand</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Audit existing systems, protocols, and edge cases.</p>
+          </div>
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">architecture</span>
+            <h3 class="font-headline text-title-md text-on-surface">Design the Solution</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Architect data flows, interfaces, and hardware specs.</p>
+          </div>
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">code_blocks</span>
+            <h3 class="font-headline text-title-md text-on-surface">Develop &amp; Engineer</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Build modular, clean, production-grade components.</p>
+          </div>
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-tertiary text-headline-md" aria-hidden="true">speed</span>
+            <h3 class="font-headline text-title-md text-on-surface">Test &amp; Optimize</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Validate reliability, latency, and real-world edge cases.</p>
+          </div>
+          <div class="p-5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">rocket_launch</span>
+            <h3 class="font-headline text-title-md text-on-surface">Deliver the Product</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Ship, document, and support live deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TECHNOLOGIES WE WORK WITH -->
+    <section class="py-24 border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+        <div class="flex items-end justify-between">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-tertiary">TECHNOLOGY STACK</span>
+            <h2 class="font-headline text-display-md text-on-surface" data-design-text-token="display-md">
+              Core Technologies &amp; Engineering Disciplines
+            </h2>
+          </div>
+          <span class="font-label text-label-md text-outline">Verified Team Capabilities</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-6 items-stretch">
+          <!-- Programming -->
+          <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">code</span>
+              <h3 class="font-headline text-title-md text-on-surface">Programming</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-warning"></span>Java
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>Python
+              </span>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-tertiary text-title-lg" aria-hidden="true">web</span>
+              <h3 class="font-headline text-title-md text-on-surface">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-tertiary"></span>React
+              </span>
+            </div>
+          </div>
+
+          <!-- AI & Data -->
+          <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">neurology</span>
+              <h3 class="font-headline text-title-md text-on-surface">AI &amp; Data</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>Artificial Intelligence
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>Machine Learning
+              </span>
+            </div>
+          </div>
+
+          <!-- Engineering -->
+          <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-tertiary text-title-lg" aria-hidden="true">precision_manufacturing</span>
+              <h3 class="font-headline text-title-md text-on-surface">Engineering</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-tertiary"></span>Automation
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container font-label text-label-md text-on-surface border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-success"></span>Hardware Development
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: LET'S WORK TOGETHER -->
+    <section id="contact" class="py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-8 grid grid-cols-12 gap-12 items-start">
+        <!-- Left CTA Copy & Direct Links -->
+        <div class="col-span-5 flex flex-col gap-gutter-lg">
+          <span class="font-label text-label-md text-primary">LET&#39;S WORK TOGETHER</span>
+          <h2 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+            Have a Problem? Let&#39;s Build the Solution.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Looking for a technology partner to turn your idea into reality? Let&#39;s collaborate and build something meaningful.
+          </p>
+
+          <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant">
+            <span class="font-label text-label-md text-outline">DIRECT CHANNELS</span>
+            <a href="mailto:sudharsand25012007@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 self-start rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-primary hover:border-primary transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span>sudharsand25012007@gmail.com</span>
+            </a>
+            <div class="flex items-center gap-4 pt-2">
+              <a href="#github-org-placeholder" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">GitHub [Placeholder]</a>
+              <a href="#linkedin-org-placeholder" class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">LinkedIn [Placeholder]</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Project Enquiry Contact Form -->
+        <div class="col-span-7 p-8 rounded-xl bg-surface-container-low border border-outline-variant">
+          <form id="contact-form" class="flex flex-col gap-5">
+            <div class="grid grid-cols-2 gap-5">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Name</span>
+                <input type="text" required placeholder="Your name or organization" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Email</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 text-outline text-title-md pointer-events-none" aria-hidden="true">mail</span>
+                  <input type="email" required placeholder="you@company.com" class="w-full pl-11 pr-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+                </div>
+              </label>
+            </div>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Project Enquiry Type</span>
+              <select class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+                <option value="software">Software Development</option>
+                <option value="automation">Automation</option>
+                <option value="ai-agents">Artificial Intelligence &amp; AI Agents</option>
+                <option value="ml">Machine Learning</option>
+                <option value="hardware">Hardware &amp; Product Development</option>
+              </select>
+            </label>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Project Description</span>
+              <textarea rows="4" required placeholder="Describe the problem you want solved, key constraints, and target timeline..." class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between pt-2">
+              <span id="form-status" class="font-label text-label-md text-success hidden">Project enquiry received. We will reply shortly.</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="ml-auto inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-primary-container text-on-primary-container font-body text-label-lg font-medium hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span class="text-label-lg font-medium" data-design-text-token="label-lg">Send Project Brief</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outline-variant bg-surface-container-lowest py-8">
+    <div class="max-w-7xl mx-auto px-8 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="font-headline text-title-md text-on-surface">WorkWithUs</span>
+        <span class="font-label text-label-md text-outline">// Three Minds. One Mission.</span>
+      </div>
+      <span class="font-body text-body-sm text-on-surface-variant">We Don&#39;t Just Build Projects. We Engineer Solutions.</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    (function () {
+      // Expertise text rotator
+      const focusItems = [
+        'Software Development',
+        'Automation Systems',
+        'Artificial Intelligence & AI Agents',
+        'Machine Learning',
+        'Hardware & Product Development'
+      ];
+      let focusIdx = 0;
+      const rotatorEl = document.getElementById('hero-expertise-rotator');
+      if (rotatorEl) {
+        setInterval(() => {
+          focusIdx = (focusIdx + 1) % focusItems.length;
+          rotatorEl.textContent = focusItems[focusIdx];
+        }, 2800);
+      }
+
+      // Domain interactive switcher
+      const domainData = {
+        'software': {
+          badge: 'DOMAIN // SOFTWARE DEVELOPMENT',
+          icon: 'terminal',
+          title: 'Software Development',
+          desc: 'We architect and build resilient web platforms, internal business tools, and scalable backend services tailored to operational requirements.',
+          bullets: ['Web application development', 'Full-stack development', 'Backend systems', 'Business applications', 'Custom software solutions']
+        },
+        'automation': {
+          badge: 'DOMAIN // AUTOMATION',
+          icon: 'precision_manufacturing',
+          title: 'Automation',
+          desc: 'Eliminate repetitive manual work with deterministic workflow pipelines, data processors, and cross-platform API integrations.',
+          bullets: ['Business process automation', 'Workflow automation', 'Data processing automation', 'Integration systems', 'Productivity tools']
+        },
+        'ai-agents': {
+          badge: 'DOMAIN // ARTIFICIAL INTELLIGENCE & AI AGENTS',
+          icon: 'smart_toy',
+          title: 'Artificial Intelligence & AI Agents',
+          desc: 'Autonomous and human-in-the-loop LLM systems that reason over private data, invoke tools safely, and automate complex decisions.',
+          bullets: ['Intelligent AI agents', 'AI-powered automation', 'LLM-based applications', 'Intelligent assistants', 'Agentic workflows']
+        },
+        'ml': {
+          badge: 'DOMAIN // MACHINE LEARNING',
+          icon: 'insights',
+          title: 'Machine Learning',
+          desc: 'Applied predictive modeling, classification, regression, and analytics pipelines built around real operational datasets.',
+          bullets: ['Predictive models', 'Data-driven solutions', 'Classification and regression', 'Intelligent analytics', 'Real-world ML applications']
+        },
+        'hardware': {
+          badge: 'DOMAIN // HARDWARE & PRODUCT DEVELOPMENT',
+          icon: 'developer_board',
+          title: 'Hardware & Product Development',
+          desc: 'From schematic prototyping and embedded firmware to IoT telemetry and functional working hardware products.',
+          bullets: ['Hardware prototyping', 'Embedded systems', 'Electronics integration', 'IoT-based solutions', 'Building functional working products']
+        }
+      };
+
+      document.querySelectorAll('.domain-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-domain');
+          const d = domainData[key];
+          if (!d) return;
+          document.querySelectorAll('.domain-tab').forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('bg-surface-container', 'border-primary');
+            b.classList.add('bg-surface-container-low', 'border-outline-variant');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('bg-surface-container-low', 'border-outline-variant');
+          btn.classList.add('bg-surface-container', 'border-primary');
+
+          document.getElementById('domain-badge').textContent = d.badge;
+          document.getElementById('domain-icon').textContent = d.icon;
+          document.getElementById('domain-title').textContent = d.title;
+          document.getElementById('domain-desc').textContent = d.desc;
+          const ul = document.getElementById('domain-bullets');
+          ul.innerHTML = d.bullets.map(item =>
+            `<li class="flex items-center gap-2 font-body text-body-md text-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>${item}</li>`
+          ).join('');
+        });
+      });
+
+      // Division switcher (All vs Professional vs College)
+      const tabAll = document.getElementById('div-tab-all');
+      const tabPro = document.getElementById('div-tab-pro');
+      const tabCol = document.getElementById('div-tab-college');
+      const panelPro = document.getElementById('division-professional');
+      const panelCol = document.getElementById('division-college');
+
+      function setDivision(mode) {
+        [tabAll, tabPro, tabCol].forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary');
+          t.classList.add('text-on-surface-variant');
+          t.setAttribute('aria-selected', 'false');
+        });
+        if (mode === 'all') {
+          tabAll.classList.add('bg-primary', 'text-on-primary');
+          tabAll.classList.remove('text-on-surface-variant');
+          tabAll.setAttribute('aria-selected', 'true');
+          panelPro.classList.remove('hidden');
+          panelCol.classList.remove('hidden');
+        } else if (mode === 'pro') {
+          tabPro.classList.add('bg-primary', 'text-on-primary');
+          tabPro.classList.remove('text-on-surface-variant');
+          tabPro.setAttribute('aria-selected', 'true');
+          panelPro.classList.remove('hidden');
+          panelCol.classList.add('hidden');
+        } else {
+          tabCol.classList.add('bg-primary', 'text-on-primary');
+          tabCol.classList.remove('text-on-surface-variant');
+          tabCol.setAttribute('aria-selected', 'true');
+          panelCol.classList.remove('hidden');
+          panelPro.classList.add('hidden');
+        }
+      }
+      tabAll.addEventListener('click', () => setDivision('all'));
+      tabPro.addEventListener('click', () => setDivision('pro'));
+      tabCol.addEventListener('click', () => setDivision('college'));
+
+      // Domain filter chips
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          chip.classList.add('bg-primary', 'text-on-primary');
+
+          document.querySelectorAll('.project-card').forEach(card => {
+            const cardDomain = card.getAttribute('data-domain');
+            if (filter === 'all' || cardDomain === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Contact form submission feedback
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('form-status').classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

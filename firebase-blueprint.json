@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "CaseStudyOverride": {
+      "title": "Case Study Project Details",
+      "description": "Admin-editable project case study content stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Case study headline title",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "overview": {
+          "type": "string",
+          "description": "Project overview paragraph",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "demoUrl": {
+          "type": "string",
+          "description": "Demo video or live application URL",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "problem": {
+          "type": "string",
+          "description": "Problem statement summary",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "solution": {
+          "type": "string",
+          "description": "Solution developed summary",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "mediaPlaceholder": {
+          "type": "string",
+          "description": "Media showcase caption or file label",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "contribution1Role": {
+          "type": "string",
+          "description": "Primary contribution role heading",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contribution1Text": {
+          "type": "string",
+          "description": "Primary contribution details",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "contribution2Role": {
+          "type": "string",
+          "description": "Secondary contribution role heading",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contribution2Text": {
+          "type": "string",
+          "description": "Secondary contribution details",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID that last modified the case study",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "title",
+        "overview",
+        "demoUrl",
+        "problem",
+        "solution",
+        "mediaPlaceholder",
+        "contribution1Role",
+        "contribution1Text",
+        "contribution2Role",
+        "contribution2Text",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ProjectEnquiry": {
+      "title": "Project Enquiry",
+      "description": "Contact form submission sent by prospective clients.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender name or organization",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Sender contact email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "enquiryType": {
+          "type": "string",
+          "description": "Selected engineering domain",
+          "enum": ["software", "automation", "ai-agents", "ml", "hardware"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Project brief description",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "description": "Admin triage status",
+          "enum": ["new", "reviewed", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the enquiry was submitted"
+        }
+      },
+      "required": ["name", "email", "enquiryType", "description", "status", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "Admin Role Record",
+      "description": "Authorizes an authenticated user UID as a studio administrator.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "grantedBy": {
+          "type": "string",
+          "description": "Admin UID who granted access",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted"
+        }
+      },
+      "required": ["email", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CaseStudyOverride" },
+      "description": "Publicly readable case studies; only verified admins may create, update, or delete."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/ProjectEnquiry" },
+      "description": "Client project enquiries; public visitors may submit new enquiries, only admins may read, update, or delete."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Explicit admin allowlist documents keyed by Firebase Auth UID."
+    }
+  }
+}

@@ -1,0 +1,163 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'sudharsand246@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        isBootstrappedAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Validation Blueprint: CaseStudyOverride
+    function isValidCaseStudy(data) {
+      return data.keys().hasAll([
+        'title',
+        'overview',
+        'demoUrl',
+        'problem',
+        'solution',
+        'mediaPlaceholder',
+        'contribution1Role',
+        'contribution1Text',
+        'contribution2Role',
+        'contribution2Text',
+        'updatedBy',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title',
+        'overview',
+        'demoUrl',
+        'problem',
+        'solution',
+        'mediaPlaceholder',
+        'contribution1Role',
+        'contribution1Text',
+        'contribution2Role',
+        'contribution2Text',
+        'updatedBy',
+        'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+      data.overview is string && data.overview.size() >= 1 && data.overview.size() <= 2000 &&
+      data.demoUrl is string && data.demoUrl.size() <= 500 &&
+      data.problem is string && data.problem.size() >= 1 && data.problem.size() <= 2000 &&
+      data.solution is string && data.solution.size() >= 1 && data.solution.size() <= 2000 &&
+      data.mediaPlaceholder is string && data.mediaPlaceholder.size() <= 300 &&
+      data.contribution1Role is string && data.contribution1Role.size() >= 1 && data.contribution1Role.size() <= 120 &&
+      data.contribution1Text is string && data.contribution1Text.size() >= 1 && data.contribution1Text.size() <= 1500 &&
+      data.contribution2Role is string && data.contribution2Role.size() >= 1 && data.contribution2Role.size() <= 120 &&
+      data.contribution2Text is string && data.contribution2Text.size() >= 1 && data.contribution2Text.size() <= 1500 &&
+      data.updatedBy is string && isValidId(data.updatedBy) && data.updatedBy == request.auth.uid &&
+      data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: ProjectEnquiry
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'enquiryType', 'description', 'status', 'createdAt']) &&
+      data.keys().hasOnly(['name', 'email', 'enquiryType', 'description', 'status', 'createdAt']) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+      data.enquiryType in ['software', 'automation', 'ai-agents', 'ml', 'hardware'] &&
+      data.description is string && data.description.size() >= 1 && data.description.size() <= 3000 &&
+      data.status in ['new', 'reviewed', 'archived'] &&
+      data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: AdminRole
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['email', 'grantedBy', 'createdAt']) &&
+      data.keys().hasOnly(['email', 'grantedBy', 'createdAt']) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+      data.grantedBy is string && isValidId(data.grantedBy) && data.grantedBy == request.auth.uid &&
+      data.createdAt is timestamp;
+    }
+
+    // Startup connection validation probe
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Case Studies: public read, admin-only write
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(projectId) && isValidCaseStudy(incoming());
+      allow update: if isAdmin() && isValidId(projectId) && isValidCaseStudy(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'overview',
+          'demoUrl',
+          'problem',
+          'solution',
+          'mediaPlaceholder',
+          'contribution1Role',
+          'contribution1Text',
+          'contribution2Role',
+          'contribution2Text',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // Enquiries: public create (status='new' + server timestamp), admin-only read/update/delete
+    match /enquiries/{enquiryId} {
+      allow get: if isAdmin() && isValidId(enquiryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId) && isValidEnquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(enquiryId) && isValidEnquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().name == existing().name &&
+        incoming().email == existing().email &&
+        incoming().enquiryType == existing().enquiryType &&
+        incoming().description == existing().description &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(enquiryId);
+    }
+
+    // Admin allowlist: user can read own record, only existing admins can list/manage
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(uid) && isValidAdminRole(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(uid) && isValidAdminRole(incoming()) &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(uid);
+    }
+  }
+}
