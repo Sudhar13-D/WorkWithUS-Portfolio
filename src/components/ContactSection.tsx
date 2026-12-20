@@ -1,6 +1,50 @@
 import React, { useState } from 'react';
 import { EnquiryType, submitEnquiryToFirestore } from '../services/firestoreService';
 
+const CONTACT_EMAIL = 'sudharsand25012007@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+const ENQUIRY_LABELS: Record<EnquiryType, string> = {
+  software: 'Software Development',
+  automation: 'Automation',
+  'ai-agents': 'Artificial Intelligence & AI Agents',
+  ml: 'Machine Learning',
+  hardware: 'Hardware & Product Development',
+};
+
+async function sendEnquiryEmail(input: {
+  name: string;
+  email: string;
+  enquiryType: EnquiryType;
+  description: string;
+}): Promise<void> {
+  const response = await fetch(FORMSUBMIT_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      name: input.name,
+      email: input.email,
+      _replyto: input.email,
+      _subject: `WorkWithUs Enquiry: ${ENQUIRY_LABELS[input.enquiryType]} — ${input.name}`,
+      enquiryType: ENQUIRY_LABELS[input.enquiryType],
+      message: input.description,
+      _template: 'table',
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Email service returned ${response.status}`);
+  }
+
+  const data = (await response.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
+  if (data && (data.success === false || data.success === 'false')) {
+    throw new Error(data.message || 'Email delivery failed.');
+  }
+}
+
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -29,18 +73,31 @@ export const ContactSection: React.FC = () => {
     setErrorMsg('');
     setSubmitting(true);
     try {
-      await submitEnquiryToFirestore({
-        name: trimmedName,
-        email: trimmedEmail,
-        enquiryType,
-        description: trimmedDesc,
-      });
+      const [emailResult] = await Promise.allSettled([
+        sendEnquiryEmail({
+          name: trimmedName,
+          email: trimmedEmail,
+          enquiryType,
+          description: trimmedDesc,
+        }),
+        submitEnquiryToFirestore({
+          name: trimmedName,
+          email: trimmedEmail,
+          enquiryType,
+          description: trimmedDesc,
+        }),
+      ]);
+
+      if (emailResult.status === 'rejected') {
+        throw emailResult.reason;
+      }
+
       setSubmitted(true);
       setName('');
       setEmail('');
       setDescription('');
     } catch {
-      setErrorMsg('Could not send your enquiry right now. Please try again or email us directly.');
+      setErrorMsg('Could not send your email right now. Please try again or email us directly.');
     } finally {
       setSubmitting(false);
     }
@@ -180,7 +237,7 @@ export const ContactSection: React.FC = () => {
               )}
               {!errorMsg && submitted && (
                 <span role="status" className="font-label text-label-md text-success">
-                  Project enquiry received. We will reply shortly.
+                  Email sent! We received your project brief and will reply shortly.
                 </span>
               )}
 
