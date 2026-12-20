@@ -4,6 +4,9 @@ import grevianceImg from '../assets/images/greviance_ai_dashboard_1796743708345.
 import tallyMobileImg from '../assets/images/tally_mobile_rnd_1796743707788.jpg';
 import hardwareIotImg from '../assets/images/hardware_iot_embedded_1796743710054.jpg';
 import aiAutomationImg from '../assets/images/ai_automation_systems_1796743711304.jpg';
+import sudharsanImg from '../assets/images/team/sudharsan.png';
+import chandruImg from '../assets/images/team/chandru.png';
+import prabuKumarImg from '../assets/images/team/prabu-kumar.png';
 
 export type DomainKey = 'software' | 'automation' | 'ai-agents' | 'ml' | 'hardware';
 export type DivisionKey = 'all' | 'pro' | 'college';
@@ -13,6 +16,7 @@ export interface TeamMember {
   id: string;
   name: string;
   initials: string;
+  image: string;
   discipline: 'ai' | 'hardware' | 'fullstack';
   role: string;
   accentColor: 'primary' | 'tertiary' | 'secondary';
@@ -128,6 +132,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'sudharsan',
     name: 'Sudharsan D',
     initials: 'SD',
+    image: sudharsanImg,
     discipline: 'ai',
     role: 'AI & Automation Engineer',
     accentColor: 'primary',
@@ -139,6 +144,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'chandru',
     name: 'Chandru P',
     initials: 'CP',
+    image: chandruImg,
     discipline: 'hardware',
     role: 'Hardware & IoT Engineer',
     accentColor: 'tertiary',
@@ -150,6 +156,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'prabu',
     name: 'Prabu Kumar S P',
     initials: 'PK',
+    image: prabuKumarImg,
     discipline: 'fullstack',
     role: 'Full-Stack Software Developer',
     accentColor: 'secondary',
@@ -278,7 +285,7 @@ export const DEFAULT_PROJECTS: Record<ProjectId, CaseStudyProject> = {
     cardTech: ['Python', 'PyTorch QA', 'PaddleOCR', 'Playwright'],
     primaryIcon: 'play_circle',
     primaryLabel: 'Watch Demo Video',
-    demoUrl: '[EDITABLE_DEMO_VIDEO_URL]',
+    demoUrl: '/videos/teleagent-demo.mp4',
     metaType: 'Professional Project',
     metaCategory: 'AI & Automation',
     metaDemo: 'Video Demonstration',
@@ -300,9 +307,9 @@ export const DEFAULT_PROJECTS: Record<ProjectId, CaseStudyProject> = {
     ],
     mediaTitle: 'Working Video Demonstration',
     mediaDesc:
-      'Attach your recorded screen-capture or MP4 walkthrough showing live multi-tab execution and console telemetry.',
+      'Recorded screen-capture walkthrough showing live multi-tab execution and console telemetry.',
     mediaIcon: 'play_arrow',
-    mediaPlaceholder: '[EDITABLE VIDEO FILE / URL PLACEHOLDER — TeleAgent_Demo.mp4]',
+    mediaPlaceholder: 'TeleAgent Working Video Demonstration (MP4)',
     contributions: [
       {
         role: 'ARCHITECTURE & AUTOMATION',
@@ -323,7 +330,7 @@ export const DEFAULT_PROJECTS: Record<ProjectId, CaseStudyProject> = {
     demoBadge: 'DEMO: LIVE BROWSER APPLICATION',
     cardCategoryLabel: 'AI-POWERED APPLICATION // COLLEGE PROJECT',
     cardDemoLabel: 'Live Demo',
-    cardSecondaryLinkLabel: 'Live Demo URL (Editable)',
+    cardSecondaryLinkLabel: 'Launch Live Demo',
     title: 'Greviance AI — Intelligent Campus Grievance Redressal',
     cardTitle: 'Greviance AI',
     overview:
@@ -335,7 +342,7 @@ export const DEFAULT_PROJECTS: Record<ProjectId, CaseStudyProject> = {
     cardTech: ['Python & Flask', 'Gemini 2.5 Flash', 'Neon PostgreSQL'],
     primaryIcon: 'open_in_new',
     primaryLabel: 'Launch Live Demo',
-    demoUrl: '[EDITABLE_LIVE_DEMO_URL]',
+    demoUrl: 'https://greivanceinfo.in/',
     metaType: 'College Project',
     metaCategory: 'AI-Powered Application',
     metaDemo: 'Live Browser Application',
@@ -356,9 +363,9 @@ export const DEFAULT_PROJECTS: Record<ProjectId, CaseStudyProject> = {
     ],
     mediaTitle: 'Application Screenshots & Live Browser Preview',
     mediaDesc:
-      'Paste your deployed browser URL in the DEMO URL field above to activate the Live Demo button, and attach UI screenshots below.',
+      'Live browser application deployed at greivanceinfo.in with role-separated Student, Coordinator, HOD, and Admin dashboards.',
     mediaIcon: 'web',
-    mediaPlaceholder: '[EDITABLE APPLICATION SCREENSHOTS — Student, Coordinator & Admin Dashboards]',
+    mediaPlaceholder: 'Live Browser Application — https://greivanceinfo.in/',
     contributions: [
       {
         role: 'Sudharsan D (Sudhar13-D)',

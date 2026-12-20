@@ -133,18 +133,34 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant">
-            <button
-              type="button"
-              onClick={() => onOpenCaseStudy(project.id, isPro)}
-              className={`inline-flex items-center gap-1.5 font-label text-label-md ${
-                isPro ? 'text-secondary' : 'text-success'
-              } hover:underline focus-visible:outline-2 focus-visible:outline-primary rounded`}
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                {isPro ? 'smart_display' : 'open_in_new'}
-              </span>
-              <span>{secondaryLabel}</span>
-            </button>
+            {!isPro &&
+            /^https?:\/\/.+/i.test(project.demoUrl.trim()) &&
+            !project.demoUrl.includes('[EDITABLE') ? (
+              <a
+                href={project.demoUrl.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-label text-label-md text-success hover:underline focus-visible:outline-2 focus-visible:outline-primary rounded"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  open_in_new
+                </span>
+                <span>{secondaryLabel}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenCaseStudy(project.id, isPro)}
+                className={`inline-flex items-center gap-1.5 font-label text-label-md ${
+                  isPro ? 'text-secondary' : 'text-success'
+                } hover:underline focus-visible:outline-2 focus-visible:outline-primary rounded`}
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  {isPro ? 'smart_display' : 'open_in_new'}
+                </span>
+                <span>{secondaryLabel}</span>
+              </button>
+            )}
 
             <button
               type="button"

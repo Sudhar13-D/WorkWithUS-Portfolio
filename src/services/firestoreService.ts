@@ -67,7 +67,12 @@ export async function loadProjectsFromFirestore(): Promise<Record<ProjectId, Cas
         ...base,
         title: typeof data.title === 'string' && data.title ? data.title : base.title,
         overview: typeof data.overview === 'string' && data.overview ? data.overview : base.overview,
-        demoUrl: typeof data.demoUrl === 'string' ? data.demoUrl : base.demoUrl,
+        demoUrl:
+          typeof data.demoUrl === 'string' &&
+          data.demoUrl.trim() &&
+          !data.demoUrl.includes('[EDITABLE')
+            ? data.demoUrl
+            : base.demoUrl,
         problem: typeof data.problem === 'string' && data.problem ? data.problem : base.problem,
         solution: typeof data.solution === 'string' && data.solution ? data.solution : base.solution,
         mediaPlaceholder:

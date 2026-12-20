@@ -110,14 +110,19 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
     }
   };
 
+  const trimmedDemoUrl = activeData.demoUrl.trim();
   const hasValidExternalUrl =
-    /^https?:\/\/.+/i.test(activeData.demoUrl.trim()) &&
-    !activeData.demoUrl.includes('[EDITABLE');
+    /^(https?:\/\/|\/)/i.test(trimmedDemoUrl) &&
+    !trimmedDemoUrl.includes('[EDITABLE');
 
-  const isVideoFileUrl = /\.(mp4|webm|ogg)(\?.*)?$/i.test(activeData.demoUrl.trim());
+  const isVideoFileUrl = /\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmedDemoUrl);
 
   const handlePrimaryDemoAction = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    if (hasValidExternalUrl && !isVideoFileUrl) {
+      window.open(trimmedDemoUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     setDemoModalOpen(true);
   };
 
@@ -512,11 +517,26 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
             </div>
 
             <div className="relative rounded-lg bg-surface-container-lowest border border-dashed border-outline-variant overflow-hidden min-h-52 flex flex-col items-center justify-center gap-3 p-6">
+              {hasValidExternalUrl && isVideoFileUrl && !(isAdmin && editing) && (
+                <>
+                  <SafeImage
+                    src={activeData.heroImg}
+                    alt={activeData.heroImgAlt}
+                    width={1408}
+                    height={768}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    fallbackIcon={activeData.mediaIcon}
+                    fallbackLabel={activeData.cardTitle}
+                  />
+                  <div className="absolute inset-0 bg-background/65 backdrop-blur-[1px]" aria-hidden="true" />
+                </>
+              )}
               <button
                 type="button"
-                onClick={() => setDemoModalOpen(true)}
+                onClick={handlePrimaryDemoAction}
                 aria-label={`Open ${activeData.primaryLabel}`}
-                className="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+                className="relative z-10 w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
                   {activeData.mediaIcon}
@@ -530,11 +550,15 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                   value={draft.mediaPlaceholder}
                   onChange={(e) => updateDraftField('mediaPlaceholder', e.target.value)}
                   aria-label="Media Placeholder Description"
-                  className="w-full bg-surface-container font-label text-label-md text-on-surface text-center ring-1 ring-primary rounded px-3 py-1.5 focus:outline-none"
+                  className="relative z-10 w-full bg-surface-container font-label text-label-md text-on-surface text-center ring-1 ring-primary rounded px-3 py-1.5 focus:outline-none"
                 />
               ) : (
-                <span className="font-label text-label-md text-outline text-center">
-                  {hasValidExternalUrl ? activeData.demoUrl : activeData.mediaPlaceholder}
+                <span className="relative z-10 font-label text-label-md text-on-surface text-center">
+                  {hasValidExternalUrl && isVideoFileUrl
+                    ? activeData.mediaPlaceholder
+                    : hasValidExternalUrl
+                      ? activeData.demoUrl
+                      : activeData.mediaPlaceholder}
                 </span>
               )}
             </div>
@@ -605,8 +629,12 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
 
             {hasValidExternalUrl && isVideoFileUrl ? (
               <video
-                src={activeData.demoUrl}
+                src={trimmedDemoUrl}
+                poster={activeData.heroImg}
                 controls
+                autoPlay
+                playsInline
+                preload="metadata"
                 className="w-full aspect-video rounded-lg bg-surface-container-lowest border border-outline-variant"
               />
             ) : (
