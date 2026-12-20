@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { EnquiryType, submitEnquiryToFirestore } from '../services/firestoreService';
 
 const CONTACT_EMAIL = 'sudharsand25012007@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 const ENQUIRY_LABELS: Record<EnquiryType, string> = {
   software: 'Software Development',
@@ -12,45 +11,23 @@ const ENQUIRY_LABELS: Record<EnquiryType, string> = {
   hardware: 'Hardware & Product Development',
 };
 
-async function sendEnquiryEmail(input: {
+function buildMailtoUrl(input: {
   name: string;
   email: string;
   enquiryType: EnquiryType;
   description: string;
-}): Promise<void> {
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+}): string {
+  const subject = `WorkWithUs Enquiry: ${ENQUIRY_LABELS[input.enquiryType]} — ${input.name}`;
+  const body = [
+    `Name: ${input.name}`,
+    `Email: ${input.email}`,
+    `Project Type: ${ENQUIRY_LABELS[input.enquiryType]}`,
+    '',
+    'Project Description:',
+    input.description,
+  ].join('\n');
 
-  try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        name: input.name,
-        email: input.email,
-        _replyto: input.email,
-        _subject: `WorkWithUs Enquiry: ${ENQUIRY_LABELS[input.enquiryType]} — ${input.name}`,
-        enquiryType: ENQUIRY_LABELS[input.enquiryType],
-        message: input.description,
-        _template: 'table',
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Email service returned ${response.status}`);
-    }
-
-    const data = (await response.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
-    if (data && (data.success === false || data.success === 'false')) {
-      throw new Error(data.message || 'Email delivery failed.');
-    }
-  } finally {
-    window.clearTimeout(timeoutId);
-  }
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export const ContactSection: React.FC = () => {
@@ -62,7 +39,7 @@ export const ContactSection: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -80,31 +57,29 @@ export const ContactSection: React.FC = () => {
 
     setErrorMsg('');
     setSubmitting(true);
-    try {
-      // Save to Firestore in the background so slow/blocked Firebase never delays the email response.
-      void submitEnquiryToFirestore({
-        name: trimmedName,
-        email: trimmedEmail,
-        enquiryType,
-        description: trimmedDesc,
-      }).catch(() => {});
 
-      await sendEnquiryEmail({
-        name: trimmedName,
-        email: trimmedEmail,
-        enquiryType,
-        description: trimmedDesc,
-      });
+    // Save to Firestore in the background without blocking the UI.
+    void submitEnquiryToFirestore({
+      name: trimmedName,
+      email: trimmedEmail,
+      enquiryType,
+      description: trimmedDesc,
+    }).catch(() => {});
 
-      setSubmitted(true);
-      setName('');
-      setEmail('');
-      setDescription('');
-    } catch {
-      setErrorMsg('Could not send your email right now. Please try again or email us directly.');
-    } finally {
-      setSubmitting(false);
-    }
+    const mailtoUrl = buildMailtoUrl({
+      name: trimmedName,
+      email: trimmedEmail,
+      enquiryType,
+      description: trimmedDesc,
+    });
+
+    window.location.href = mailtoUrl;
+
+    setSubmitted(true);
+    setName('');
+    setEmail('');
+    setDescription('');
+    setSubmitting(false);
   };
 
   return (
@@ -155,7 +130,7 @@ export const ContactSection: React.FC = () => {
 
         {/* Right Project Enquiry Contact Form */}
         <div className="lg:col-span-7 p-5 md:p-8 rounded-xl bg-surface-container-low border border-outline-variant">
-          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-5" noValidate>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <label className="w-full flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md text-on-surface-variant">Name</span>
@@ -241,7 +216,7 @@ export const ContactSection: React.FC = () => {
               )}
               {!errorMsg && submitted && (
                 <span role="status" className="font-label text-label-md text-success">
-                  Email sent! We received your project brief and will reply shortly.
+                  Opening your email app to send the project brief...
                 </span>
               )}
 
