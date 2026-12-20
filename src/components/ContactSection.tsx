@@ -18,30 +18,38 @@ async function sendEnquiryEmail(input: {
   enquiryType: EnquiryType;
   description: string;
 }): Promise<void> {
-  const response = await fetch(FORMSUBMIT_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify({
-      name: input.name,
-      email: input.email,
-      _replyto: input.email,
-      _subject: `WorkWithUs Enquiry: ${ENQUIRY_LABELS[input.enquiryType]} — ${input.name}`,
-      enquiryType: ENQUIRY_LABELS[input.enquiryType],
-      message: input.description,
-      _template: 'table',
-    }),
-  });
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
 
-  if (!response.ok) {
-    throw new Error(`Email service returned ${response.status}`);
-  }
+  try {
+    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        name: input.name,
+        email: input.email,
+        _replyto: input.email,
+        _subject: `WorkWithUs Enquiry: ${ENQUIRY_LABELS[input.enquiryType]} — ${input.name}`,
+        enquiryType: ENQUIRY_LABELS[input.enquiryType],
+        message: input.description,
+        _template: 'table',
+      }),
+    });
 
-  const data = (await response.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
-  if (data && (data.success === false || data.success === 'false')) {
-    throw new Error(data.message || 'Email delivery failed.');
+    if (!response.ok) {
+      throw new Error(`Email service returned ${response.status}`);
+    }
+
+    const data = (await response.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
+    if (data && (data.success === false || data.success === 'false')) {
+      throw new Error(data.message || 'Email delivery failed.');
+    }
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 
@@ -73,24 +81,20 @@ export const ContactSection: React.FC = () => {
     setErrorMsg('');
     setSubmitting(true);
     try {
-      const [emailResult] = await Promise.allSettled([
-        sendEnquiryEmail({
-          name: trimmedName,
-          email: trimmedEmail,
-          enquiryType,
-          description: trimmedDesc,
-        }),
-        submitEnquiryToFirestore({
-          name: trimmedName,
-          email: trimmedEmail,
-          enquiryType,
-          description: trimmedDesc,
-        }),
-      ]);
+      // Save to Firestore in the background so slow/blocked Firebase never delays the email response.
+      void submitEnquiryToFirestore({
+        name: trimmedName,
+        email: trimmedEmail,
+        enquiryType,
+        description: trimmedDesc,
+      }).catch(() => {});
 
-      if (emailResult.status === 'rejected') {
-        throw emailResult.reason;
-      }
+      await sendEnquiryEmail({
+        name: trimmedName,
+        email: trimmedEmail,
+        enquiryType,
+        description: trimmedDesc,
+      });
 
       setSubmitted(true);
       setName('');
